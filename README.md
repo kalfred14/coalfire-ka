@@ -133,8 +133,6 @@ Problems encountered during deployment and how they were resolved:
 | Coalfire VNet module uses a data source for the resource group; plan failed with “Resource Group … was not found.” | **Bootstrap:** Run a targeted apply first to create the RG and Log Analytics workspace: `terraform apply -target=azurerm_resource_group.main -target=azurerm_log_analytics_workspace.main`. Then run full plan/apply. |
 | Ubuntu image not found via `azurerm_platform_image` (offer/sku/version). | Use **source_image_reference** on the Linux VMs with explicit publisher/offer/sku/version (e.g. Canonical, ubuntu-22_04-lts, server, 22.04.202512181) instead of the data source. |
 | Storage container creation returned 403: Terraform runs from the operator’s machine, but storage network rules allowed only the Management subnet. | Add an **IP rule** for the operator (derived from `allowed_ssh_source_address_prefix`) so Terraform can create the containers. Azure storage `ip_rules` require prefix length 0–30, so a /24 containing the operator IP is used. |
-| SSH from Management VM to Web VMs failed with “Permission denied (publickey).” | The private key lives on the operator’s machine. Use **SSH agent forwarding:** connect with `ssh -A azureuser@<management_vm_public_ip>` so the Management VM can use the forwarded agent to authenticate to the Web VMs. |
-
 
 ## References
 
@@ -152,4 +150,4 @@ Problems encountered during deployment and how they were resolved:
 ## Repository Layout
 
 - `terraform/` – Terraform configuration (Coalfire VNet module, NSGs, storage, load balancer, compute). Run `terraform output` here for current IPs and endpoints after deploy.
-- `docs/` – Architecture diagram ([screenshots/Architecture diagram.png](docs/screenshots/Architecturediagram.png)), assumptions, design decisions, deployment order, evaluation criteria alignment, references, screenshots.
+- `docs/` – Architecture diagram ([screenshots/Architecturediagram.png](docs/screenshots/Architecturediagram.png)), assumptions, design decisions, deployment order, evaluation criteria alignment, references, screenshots.
