@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars and set values. Do not commit terraform.tfvars.
+
+location  = "eastus"
+resource_prefix = "coalfire-poc"
+
+# Your IP or CIDR allowed to SSH to the Management VM (e.g. "1.2.3.4/32")
+allowed_ssh_source_address_prefix = "YOUR_IP_OR_CIDR"
+
+# Full path to your SSH public key file (required for VM login)
+# Windows example: "C:\\Users\\YourName\\.ssh\\id_rsa.pub"
+# Linux/Mac example: "~/.ssh/id_rsa.pub"
+ssh_public_key_path = "PATH_TO_YOUR_ID_RSA_PUB"
+
+# Optional: set if you have multiple subscriptions (uncomment and set if needed)
+# subscription_id = "008235f6-3e2d-4cab-b303-b0fefcc51847"
