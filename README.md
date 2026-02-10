@@ -135,13 +135,6 @@ Problems encountered during deployment and how they were resolved:
 | Storage container creation returned 403: Terraform runs from the operator’s machine, but storage network rules allowed only the Management subnet. | Add an **IP rule** for the operator (derived from `allowed_ssh_source_address_prefix`) so Terraform can create the containers. Azure storage `ip_rules` require prefix length 0–30, so a /24 containing the operator IP is used. |
 | SSH from Management VM to Web VMs failed with “Permission denied (publickey).” | The private key lives on the operator’s machine. Use **SSH agent forwarding:** connect with `ssh -A azureuser@<management_vm_public_ip>` so the Management VM can use the forwarded agent to authenticate to the Web VMs. |
 
----
-
-## Evaluation Criteria
-
-A mapping of this solution to the challenge’s evaluation criteria (code quality, security, architecture, documentation, problem-solving) is in [docs/EVALUATION-CRITERIA.md](docs/EVALUATION-CRITERIA.md).
-
----
 
 ## References
 
